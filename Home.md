@@ -104,3 +104,6 @@ URL: http://www.bioconductor.org/packages/release/bioc
 SeeAlso: http://www.bioconductor.org/about/mirrors/mirror-how-to/
 IsMirror: TRUE
 ```
+
+### Build Process
+* `R CMD xyz` has few external hooks besides calling the `cleanup` scripts. It would be nice if one or more additional scripts could be call prior to `R CMD build` and maybe also before `R CMD INSTALL`. `R CMD build` needs to call a script to call a) `Rcpp::compileAttributes()` to update `RcppExports.{cpp,R}` based on the declared C++ interfaces and b) `roxygen2::roxygenize()` to update `man/` based on `R/` (and this should happen after the previous step)
