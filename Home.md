@@ -1,10 +1,10 @@
 # Wishlist for R
 
 People commented:
-- DE: @eddelbuettel
-- GB: @gmbecker
-- HB: @HenrikBengtsson (implicit unless otherwise specified)
-- ML: @lawremi
+- DE: [@eddelbuettel](https://github.com/eddelbuettel/)
+- GB: [@gmbecker](https://github.com/gmbecker/)
+- HB: [@HenrikBengtsson](https://github.com/HenrikBengtsson/) (implicit unless otherwise specified)
+- ML: [@lawremi](https://github.com/lawremi/)
 
 List of features and modification I would love to see in R:
 
