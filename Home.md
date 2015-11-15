@@ -49,8 +49,9 @@ Comment: The `R.utils::dimNA()` function implements this.
 
 
 ## Function calls
-* Explicitly specify an argument as "missing".  For instance, calling `foo(x=missing())` should resolve `missing(x)` as `TRUE`.  Comment: See [matrixStats discussion](https://github.com/HenrikBengtsson/matrixStats/issues/22).
- * This is already possiby by doing `foo(x=,)`. This works even if foo only takes one argument. /GB
+* Explicitly specify the value of an argument as "missing".  For instance, calling `value <- missing()` and `foo(x=value)` should resolve `missing(x)` as `TRUE`.  Comment: See [matrixStats discussion](https://github.com/HenrikBengtsson/matrixStats/issues/22).
+ * This is already possibly by doing `foo(x=,)`. This works even if foo only takes one argument. /GB
+  * Clarified my wish; _value_ needs to be passed _explicitly_, i.e. need to be able to call `foo(a=v1, b=v2, c=v3)` where zero or more of `v1`, `v2` and `v3` should be missing so sometimes `foo(a=, b=v2, c=v3)` and sometimes `foo(a=v1, b=, c=)`. /HB
 
 ## Evaluation
 
