@@ -47,7 +47,7 @@ List of features and modification I would love to see in R:
 > dim(x)
 [1] 4 3
 ```
-Comment: The `R.utils::dimNA()` function implements this.
+Comment: The [`R.utils::dimNA()`](https://github.com/HenrikBengtsson/R.utils/blob/master/R/dimNA.R#L51-L79) function implements this.
 
 
 ## Function calls
@@ -61,12 +61,12 @@ Comment: The `R.utils::dimNA()` function implements this.
 
 * `source(..., args=...)` - pass / override command-line arguments when calling `source()`.
 
-* `rscript(..., args=...)` - run an R script (with command-line arguments) in a separate process (via `system2("Rscript", ...)`).  Should (optionally?) preserve the same setup (e.g. .libPaths(), options(), ...) as the calling R session.
+* `rscript(..., args=...)` - run an R script (with command-line arguments) in a separate process (via `system2("Rscript", ...)`).  Should (optionally?) preserve the same setup (e.g. `.libPaths()`, `options()`, ...) as the calling R session.
 
 ## Graphics
 * _Support for one-sided plot limits_, e.g. `plot(5:10, xlim=c(0,+Inf))` where `xlim[2]` is inferred from data, cf. `xlim=NULL`.
 
-* _Standardized graphics device settings and API_.  For instance, we have `ps.options()` but no `png.options()`.  For some devices we can set the default width and height, whereas for others the defaults are hardwired to the arguments of the device function.  Comment: The `R.devices` package tries to work around this.
+* _Standardized graphics device settings and API_.  For instance, we have `ps.options()` but no `png.options()`.  For some devices we can set the default width and height, whereas for others the defaults are hardwired to the arguments of the device function.  Comment: The [`R.devices`](https://github.com/HenrikBengtsson/R.devices) package tries to work around this.
 
 
 ## Files
