@@ -1,16 +1,20 @@
 # Wishlist for R
 
-by Henrik Bengtsson.
+People commented:
+- DE: @eddelbuettel
+- GB: @gmbecker
+- HB: @HenrikBengtsson (implicit unless otherwise specified)
+- ML: @lawremi
 
 List of features and modification I would love to see in R:
 
 ## Basic data types
 
 * Internal _`HASNA(x)` flag_ indicating whether `x` has missing values (`HASNA=1`) or not (`HASNA=0`), or it is unknown (`HASNA=2`).  This flag can be set by any function that have scanned `x` for missing values.  This would allow functions to skip expensive testing for missing values whenever `HASNA=0`.  (Now it is up to the user to keep track and use na.rm=FALSE, iff supported)
- * Luke is changing the SEXP header for reference counting. Thanks to the need for alignment, we will get some extra bits. We have already decided to use one of those for this purpose. Another bit will track whether a vector is sorted.
+ * Luke [Tierney] is changing the `SEXP` header for reference counting. Thanks to the need for alignment, we will get some extra bits. We have already decided to use one of those for this purpose. Another bit will track whether a vector is sorted. /ML
 
 * Generic support for _dimension-aware attributes_ that are acknowledged whenever the object is subsetted.  For vectors we have `names()`, for matrices and data frames we have `rownames()` and `colnames()`, and for arrays and other objects we have `dimnames()`.  
- * This is essentially `Biobase::AnnotatedDataFrame` and `S4Vectors::DataFrame`. One interesting direction would be to consider the meta columns as grouping factors and use them to implement pivot-table functionality.
+ * This is essentially `Biobase::AnnotatedDataFrame` and `S4Vectors::DataFrame`. One interesting direction would be to consider the meta columns as grouping factors and use them to implement pivot-table functionality. /ML
  * Prototype:
 ```r
 > x <- matrix(1:12, ncol=4)
@@ -46,7 +50,7 @@ Comment: The `R.utils::dimNA()` function implements this.
 
 ## Function calls
 * Explicitly specify an argument as "missing".  For instance, calling `foo(x=missing())` should resolve `missing(x)` as `TRUE`.  Comment: See [matrixStats discussion](https://github.com/HenrikBengtsson/matrixStats/issues/22).
- * This is already possiby by doing `foo(x=,)`. This works even if foo only takes one argument.
+ * This is already possiby by doing `foo(x=,)`. This works even if foo only takes one argument. /GB
 
 ## Evaluation
 
@@ -107,5 +111,5 @@ IsMirror: TRUE
 ```
 
 ### Build Process
-* `R CMD xyz` has few external hooks besides calling the `cleanup` scripts. It would be nice if one or more additional scripts could be call prior to `R CMD build` and maybe also before `R CMD INSTALL`. `R CMD build` needs to call a script to call a) `Rcpp::compileAttributes()` to update `RcppExports.{cpp,R}` based on the declared C++ interfaces and b) `roxygen2::roxygenize()` to update `man/` based on `R/` (and this should happen after the previous step)
- * I think the hooks should almost exclusively be at the `R CMD INSTALL` step.  That is where the package library is "made" (in the sense of `make`). Essentially, these hooks would be extensions to the fact that you can already provide a configure script, by letting you specify, e.g. the R-based engine to build docs or auto-generate C or R code.
+* `R CMD xyz` has few external hooks besides calling the `cleanup` scripts. It would be nice if one or more additional scripts could be call prior to `R CMD build` and maybe also before `R CMD INSTALL`. `R CMD build` needs to call a script to call a) `Rcpp::compileAttributes()` to update `RcppExports.{cpp,R}` based on the declared C++ interfaces and b) `roxygen2::roxygenize()` to update `man/` based on `R/` (and this should happen after the previous step) /DE
+ * I think the hooks should almost exclusively be at the `R CMD INSTALL` step.  That is where the package library is "made" (in the sense of `make`). Essentially, these hooks would be extensions to the fact that you can already provide a configure script, by letting you specify, e.g. the R-based engine to build docs or auto-generate C or R code. /GB
