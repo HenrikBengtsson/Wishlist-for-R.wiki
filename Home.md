@@ -46,6 +46,7 @@ Comment: The `R.utils::dimNA()` function implements this.
 
 ## Function calls
 * Explicitly specify an argument as "missing".  For instance, calling `foo(x=missing())` should resolve `missing(x)` as `TRUE`.  Comment: See [matrixStats discussion](https://github.com/HenrikBengtsson/matrixStats/issues/22).
+ * This is already possiby by doing `foo(x=,)`. This works even if foo only takes one argument.
 
 ## Evaluation
 
@@ -107,3 +108,4 @@ IsMirror: TRUE
 
 ### Build Process
 * `R CMD xyz` has few external hooks besides calling the `cleanup` scripts. It would be nice if one or more additional scripts could be call prior to `R CMD build` and maybe also before `R CMD INSTALL`. `R CMD build` needs to call a script to call a) `Rcpp::compileAttributes()` to update `RcppExports.{cpp,R}` based on the declared C++ interfaces and b) `roxygen2::roxygenize()` to update `man/` based on `R/` (and this should happen after the previous step)
+ * I think the hooks should almost exclusively be at the `R CMD INSTALL` step.  That is where the package library is "made" (in the sense of `make`). Essentially, these hooks would be extensions to the fact that you can already provide a configure script, by letting you specify, e.g. the R-based engine to build docs or auto-generate C or R code.
