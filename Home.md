@@ -15,7 +15,8 @@ List of features and modification I would love to see in R:
     + That's good news. Will there be two bits for sorted to specifying _increasing_ versus _decreasing_ ordering? /HB
     + What about character vector; will they ever be flagged as sorted?  For instance, how will you know in what locale such a vector was sorted, e.g. you first sorted/collated it lexicographically using the `C` locale but then work in the `en_US.UTF-8` locale. /HB
 
-* Generic support for _dimension-aware attributes_ that are acknowledged whenever the object is subsetted.  For vectors we have `names()`, for matrices and data frames we have `rownames()` and `colnames()`, and for arrays and other objects we have `dimnames()`.  
+* Generic support for _dimension-aware attributes_ that are acknowledged whenever the object is subsetted.  For vectors we have `names()`, for matrices and data frames we have `rownames()` and `colnames()`, and for arrays and other objects we have `dimnames()`.
+  - DISCUSSION: [**[Issue #2](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/2)**]
   - This is essentially `Biobase::AnnotatedDataFrame` and `S4Vectors::DataFrame`. One interesting direction would be to consider the meta columns as grouping factors and use them to implement pivot-table functionality. /ML
   - Prototype:
 ```r
@@ -93,7 +94,8 @@ Comment: The [`R.utils::dimNA()`](https://github.com/HenrikBengtsson/R.utils/blo
 
 ### Exception handling and core dumps
 
-* [**[Issue #3](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/3)**] Use `An exceptional error occurred that R could not recover from. The R session is now aborting ...` instead of just [`aborting ...`](https://github.com/wch/r-source/blob/1d00fef90e4a1026ccc62776c8805cc20129ce88/src/main/main.c#L594), because from the latter it is [not always clear](https://github.com/HenrikBengtsson/R.devices/issues/7) where that messages comes from, i.e. it could have been outputted by something else.
+* Use `An exceptional error occurred that R could not recover from. The R session is now aborting ...` instead of just [`aborting ...`](https://github.com/wch/r-source/blob/1d00fef90e4a1026ccc62776c8805cc20129ce88/src/main/main.c#L594), because from the latter it is [not always clear](https://github.com/HenrikBengtsson/R.devices/issues/7) where that messages comes from, i.e. it could have been outputted by something else.
+  - DISCUSSION: [**[Issue #3](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/3)**]
 
 ## Random number generation (RNG)
 
