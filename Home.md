@@ -95,6 +95,15 @@ Comment: The [`R.utils::dimNA()`](https://github.com/HenrikBengtsson/R.utils/blo
 
 * [**[Issue #3](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/3)**] Use `An exceptional error occurred that R could not recover from. The R session is now aborting ...` instead of just [`aborting ...`](https://github.com/wch/r-source/blob/1d00fef90e4a1026ccc62776c8805cc20129ce88/src/main/main.c#L594), because from the latter it is [not always clear](https://github.com/HenrikBengtsson/R.devices/issues/7) where that messages comes from, i.e. it could have been outputted by something else.
 
+## Random number generation (RNG)
+
+* Function `randomSeed(action, seed, kind)` for interacting with `.Random.seed`: `.Random.seed` hold the current RNG state.  It must live in the global environment (it's ignored anywhere else).  If the RNG state is not initiated, `.Random.seed` does not exists. /HB
+ - FACT: The fact that one can not assume that `.Random.seed` requires one to always use `exists(".Random.seed", envir=globalenv(), inherits=FALSE)`. Even if R would always initiate the RNG state, `.Random.seed` could be removed by the user or other code at any time. /HB
+ - FACT: The above leads to cumbersome code for getting, setting and resetting the RNG state involving `exists(".Random.seed", envir=globalenv(), inherits=FALSE)`, `get(".Random.seed", envir=globalenv(), inherits=FALSE)`, `assign(".Random.seed", seed, envir=globalenv(), inherits=FALSE)` and `rm(".Random.seed", envir=globalenv(), inherits=FALSE)` calls.  Also, `R CMD check` will complain about assignments to the global environment, so one need to trick it by working with `envir=genv` where `genv <- globalenv()`. /HB
+ - PROPOSAL: Hide the above mess by `randomSeed(action, seed, kind)`, where `randomSeed("get")` would return the current value of `.Random.seed` (or `NULL` if non existing), and `randomSeed("set", seed=s)` would assign `.Random.seed <- s` (unless `length(s) == 1L` when `set.seed(s)` is called instead).  With `randomSeed("set", seed=s, kind=k)` one can set `RNGkind(k)` and the new seed at the same time.  This function also push/pop current RNG `(kind, seed)` states such that it can be reset by `randomSeed("reset")`.  For L'Ecuyer-CMRG RNG streams (useful for asynchronous processing), `randomSeed("advance")` could be used to advance to the next RNG stream. /HB
+ - PROPOSAL: With `randomSeed()`, R could do much more validation and eventually move away from having `.Random.seed` in the global environment, which is rather unsafe and error prone. /HB
+
+
 ### Packages, libraries and repositories
 
 * The _system-library directory should be read only_ after installing R and/or not accept installation of non-base packages.  If installation additional packages there, an end-user is forced to have those package on their library path.  Better is to install any additional site-wide packages in a site-wide library, cf. `.Library.site` and `R_LIBS_SITE`.  This way the user can choose to include the site-wide library/libraries or not.
