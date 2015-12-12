@@ -52,6 +52,10 @@ List of features and modification I would love to see in R:
 Comment: The [`R.utils::dimNA()`](https://github.com/HenrikBengtsson/R.utils/blob/master/R/dimNA.R#L51-L79) function implements this.
 
 
+* Allow attributes `dim` and `dimnames` for environments.  Currently we get `attr(env, "dim") <- c(2, 3) : invalid first argument`.
+  - Dim attributes would be useful for [list environments](https://github.com/HenrikBengtsson/listenv/issues/11). /HB
+
+
 ## Function calls
 * Explicitly specify the value of an argument as "missing".  For instance, calling `value <- missing()` and `foo(x=value)` should resolve `missing(x)` as `TRUE`.  Comment: See [matrixStats discussion](https://github.com/HenrikBengtsson/matrixStats/issues/22).
   - This is already possibly by doing `foo(x=,)`. This works even if foo only takes one argument. /GB
