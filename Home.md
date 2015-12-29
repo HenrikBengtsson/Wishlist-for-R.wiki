@@ -51,6 +51,8 @@ List of features and modification I would love to see in R:
 ```
 Comment: The [`R.utils::dimNA()`](https://github.com/HenrikBengtsson/R.utils/blob/master/R/dimNA.R#L51-L79) function implements this.
 
+* Preserve element names in multi-dimensional subsetting.  For instance, with `x <- matrix(1:6, nrow=2); names(x) <- letters[1:6]` we get that `names(x[,1:2])` is `NULL`.
+
 * Allow attributes `dim` and `dimnames` for environments.  Currently we get `attr(env, "dim") <- c(2, 3) : invalid first argument`.
   - Dim attributes are used for [list environments](https://github.com/HenrikBengtsson/listenv/issues/11). /HB
 
