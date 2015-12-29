@@ -51,9 +51,8 @@ List of features and modification I would love to see in R:
 ```
 Comment: The [`R.utils::dimNA()`](https://github.com/HenrikBengtsson/R.utils/blob/master/R/dimNA.R#L51-L79) function implements this.
 
-
 * Allow attributes `dim` and `dimnames` for environments.  Currently we get `attr(env, "dim") <- c(2, 3) : invalid first argument`.
-  - Dim attributes would be useful for [list environments](https://github.com/HenrikBengtsson/listenv/issues/11). /HB
+  - Dim attributes are used for [list environments](https://github.com/HenrikBengtsson/listenv/issues/11). /HB
 
 
 ## Function calls
