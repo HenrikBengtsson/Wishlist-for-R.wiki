@@ -143,3 +143,6 @@ IsMirror: TRUE
 ## Build Process
 * `R CMD xyz` has few external hooks besides calling the `cleanup` scripts. It would be nice if one or more additional scripts could be call prior to `R CMD build` and maybe also before `R CMD INSTALL`. `R CMD build` needs to call a script to call a) `Rcpp::compileAttributes()` to update `RcppExports.{cpp,R}` based on the declared C++ interfaces and b) `roxygen2::roxygenize()` to update `man/` based on `R/` (and this should happen after the previous step) /DE
   - I think the hooks should almost exclusively be at the `R CMD INSTALL` step.  That is where the package library is "made" (in the sense of `make`). Essentially, these hooks would be extensions to the fact that you can already provide a configure script, by letting you specify, e.g. the R-based engine to build docs or auto-generate C or R code. /GB
+
+## Miscellaneous
+* Use 'KiB', 'MiB', 'GiB', 'TiB', ... for byte sizes, cf. [Issue #6](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/6)
