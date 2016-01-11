@@ -78,6 +78,10 @@ f()
 
 * `rscript(..., args=...)` - run an R script (with command-line arguments) in a separate process (via `system2("Rscript", ...)`).  Should (optionally?) preserve the same setup (e.g. `.libPaths()`, `options()`, ...) as the calling R session.
 
+## Parallel processing
+
+* Allow for `mc.cores = 0` in `parallel::mclapply()` and friends, cf. [Issue #7](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/7)
+
 ## Graphics
 * _Support for one-sided plot limits_, e.g. `plot(5:10, xlim=c(0,+Inf))` where `xlim[2]` is inferred from data, cf. `xlim=NULL`.
 
