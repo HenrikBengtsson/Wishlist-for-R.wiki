@@ -82,6 +82,8 @@ f()
 
 * Allow for `mc.cores = 0` in `parallel::mclapply()` and friends, cf. [Issue #7](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/7)
 
+* See also `Rscript -p <n> foo.R` under Section 'Calling R' below.
+
 ## Graphics
 * _Support for one-sided plot limits_, e.g. `plot(5:10, xlim=c(0,+Inf))` where `xlim[2]` is inferred from data, cf. `xlim=NULL`.
 
