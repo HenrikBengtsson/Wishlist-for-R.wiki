@@ -95,6 +95,7 @@ f()
 
 ## Basic classes
 * A simple class for files, e.g. `pathname <- p("R/zzz.R")` and `pathnames <- p("R/000.R", "R/zzz.R")`.  More over, for instance, `pathnames <- dir("R/")` should effectively return `pathnames <- p(dir("R/"))`.
+  - DISCUSSION: [Issue #9](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/9)
 
 * A simple class for regular expressions, e.g. `gsub(re("^[a-z]+"), x)`.  Also fixed expression, e.g. `gsub(fe("(abc)"), x)`.  This could allow for things such as using `x[re("a.a")]` to get subset `x[c("aba", "aea")]`.
 
