@@ -12,10 +12,7 @@ List of features and modification I would love to see in R:
 
 * Internal _`HASNA(x)` flag_ indicating whether `x` has missing values (`HASNA=1`) or not (`HASNA=0`), or it is unknown (`HASNA=2`).  This flag can be set by any function that have scanned `x` for missing values.  This would allow functions to skip expensive testing for missing values whenever `HASNA=0`.  (Now it is up to the user to keep track and use na.rm=FALSE, iff supported)
   - Luke [Tierney] is changing the `SEXP` header for reference counting. Thanks to the need for alignment, we will get some extra bits. We have already decided to use one of those for this purpose. Another bit will track whether a vector is sorted. /ML
-    + That's good news. Will there be two bits for sorted to specifying _increasing_ versus _decreasing_ ordering? /HB
-      * This would be an extremely cheap check (binary search for an element different than the first in the worst case, assuming NAs-at-end or NAs-at-beginning). Not sure it's worth a valuable header bit. /GB
-    + What about character vector; will they ever be flagged as sorted?  For instance, how will you know in what locale such a vector was sorted, e.g. you first sorted/collated it lexicographically using the `C` locale but then work in the `en_US.UTF-8` locale. /HB
-      * Good point. Will need to invalidate the flag after a locale change. /ML
+  - Further discussion: [Issue #12](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/12)
 
 * Generic support for _dimension-aware attributes_ that are acknowledged whenever the object is subsetted.  For vectors we have `names()`, for matrices and data frames we have `rownames()` and `colnames()`, and for arrays and other objects we have `dimnames()`.
   - DISCUSSION: [Issue #2](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/2)
