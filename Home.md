@@ -11,32 +11,29 @@ List of features and modification I would love to see in R:
 ## Basic data types
 
 * Internal _`HASNA(x)` flag_ indicating whether `x` has missing values (`HASNA=1`) or not (`HASNA=0`), or it is unknown (`HASNA=2`).  This flag can be set by any function that have scanned `x` for missing values.  This would allow functions to skip expensive testing for missing values whenever `HASNA=0`.  (Now it is up to the user to keep track and use na.rm=FALSE, iff supported)
-  - Luke [Tierney] is changing the `SEXP` header for reference counting. Thanks to the need for alignment, we will get some extra bits. We have already decided to use one of those for this purpose. Another bit will track whether a vector is sorted. /ML
-  - Further discussion: [Issue #12](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/12)
+  - STATUS: Luke [Tierney] is changing the `SEXP` header for reference counting. Thanks to the need for alignment, we will get some extra bits. We have already decided to use one of those for this purpose. Another bit will track whether a vector is sorted. /ML (2015-11-14)
+  - DISCUSSION: [Issue #12](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/12)
 
 * Generic support for _dimension-aware attributes_ that are acknowledged whenever the object is subsetted.  For vectors we have `names()`, for matrices and data frames we have `rownames()` and `colnames()`, and for arrays and other objects we have `dimnames()`.
   - DISCUSSION: [Issue #2](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/2)
-  - This is essentially `Biobase::AnnotatedDataFrame` and `S4Vectors::DataFrame`. One interesting direction would be to consider the meta columns as grouping factors and use them to implement pivot-table functionality. /ML
-  - Prototype:
+  - Mockup example:
 ```r
-> x <- matrix(1:12, ncol=4)
+> x <- matrix(1:8, ncol=4)
 > colnames(x) <- c("A", "B", "C", "D")
 > colattr(x, 'gender') <- c("male", "male", "female", "male")
 > x
-
      male male female male
         A    B      C    D
-[1,]    1    4      7   10
-[2,]    2    5      8   11
-[3,]    3    6      9   12
+[1,]    1    3      5    7
+[2,]    2    4      6    8
 
 > x[,2:3]
      male female
         B      C
-[1,]    4      7
-[2,]    5      8
-[3,]    6      9
+[1,]    3      5
+[2,]    4      6
 ```
+
 
 * Add support for `dim(x) <- dims`, where `dims` has _one_ `NA` value, which is then inferred from `length(x)` and `na.omit(dims)`.  If incompatible, then an error is given. For example,
 ```r
