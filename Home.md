@@ -71,7 +71,6 @@ f()
 
 * `source(..., args=...)` - pass / override command-line arguments when calling `source()`.
 
-* `rscript(..., args=...)` - run an R script (with command-line arguments) in a separate process (via `system2("Rscript", ...)`).  Should (optionally?) preserve the same setup (e.g. `.libPaths()`, `options()`, ...) as the calling R session.
 
 ## Parallel processing
 
@@ -107,6 +106,8 @@ f()
 
 * `Rscript -p <n> foo.R` (or `--processes=<n>`) for specifying that a (maximum of) `<n>` cores may be used _including_ the main process.  This would set option `mc.cores` to `<n>-1`, cf. `help('options')`.   As an alternative, evironment variable `R_PROCESSES` can be set. The default is `<n> = 1`.  See also R-devel thread ['SUGGESTION: Environment variable R_MAX_MC_CORES for maximum	number of cores'](https://stat.ethz.ch/pipermail/r-devel/2013-November/067955.html).
 
+* `R() / Rscript()` - calling R / Rscript via `system()` in a separate process.  Should (optionally) preserve the same setup (e.g. `.libPaths()`, `options()`, ...) as the calling R session.
+  - DISCUSSION: [Issue #13](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/13)
 
 ### Exception handling and core dumps
 
