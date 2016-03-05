@@ -74,7 +74,8 @@ f()
 
 ## Parallel processing
 
-* Allow for `mc.cores = 0` in `parallel::mclapply()` and friends, cf. [Issue #7](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/7)
+* Allow for `mc.cores = 0` in `parallel::mclapply()` and friends
+  - DISCUSSION: [Issue #7](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/7)
 
 * See also `Rscript -p <n> foo.R` under Section 'Calling R' below.
 
