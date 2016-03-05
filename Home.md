@@ -104,7 +104,8 @@ f()
 
 * `R CMD check --flavor=<flavor>`: Instead of hard-coded tests as in `R CMD check --as-cran`, support for custom test suits, which themselves could be R packages, e.g. `R CMD check --flavor=CRAN` (R package `check.CRAN`) and `R CMD check --flavor=Bioconductor` `check.Bioconductor`).  In the bigger picture, this will separate R core and CRAN.
 
-* `Rscript -p <n> foo.R` (or `--processes=<n>`) for specifying that a (maximum of) `<n>` cores may be used _including_ the main process.  This would set option `mc.cores` to `<n>-1`, cf. `help('options')`.   As an alternative, evironment variable `R_PROCESSES` can be set. The default is `<n> = 1`.  See also R-devel thread ['SUGGESTION: Environment variable R_MAX_MC_CORES for maximum	number of cores'](https://stat.ethz.ch/pipermail/r-devel/2013-November/067955.html).
+* `Rscript -p <n> foo.R` (or `--processes=<n>`) for specifying that a (maximum of) `<n>` cores may be used _including_ the main process.
+  - DISCUSSION: [Issue #14](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/14)
 
 * `R() / Rscript()` - calling R / Rscript via `system()` in a separate process.  Should (optionally) preserve the same setup (e.g. `.libPaths()`, `options()`, ...) as the calling R session.
   - DISCUSSION: [Issue #13](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/13)
