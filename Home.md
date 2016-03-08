@@ -113,7 +113,7 @@ f()
 
 ### Exception handling and core dumps
 
-* A more informative abort message than "aborting ...", e.g. `An irrecoverable exception occurred. R is aborting now ...`.
+* ~~A more informative abort message than "aborting ...", e.g. `An irrecoverable exception occurred. R is aborting now ...`.~~
   - RESOLVED: [Issue #3](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/3)
 
 ## Random number generation (RNG)
