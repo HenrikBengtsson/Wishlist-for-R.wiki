@@ -78,7 +78,9 @@ Comment: The [`R.utils::dimNA()`](https://github.com/HenrikBengtsson/R.utils/blo
 
 
 ## Files
-* _Atomic writing to file_ to avoid incomplete/corrupt files being written.  This can be achieved by writing to a temporary file/directory and the renaming when writing/saving is complete.  This can be made optional, e.g. `saveRDS(x, file="foo.rds", atomic=TRUE)`.
+* _Atomic writing to file_ to avoid incomplete/corrupt files being written, e.g. `saveRDS(x, file="foo.rds", atomic=TRUE)`.
+  - DISCUSSION: [Issue #20](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/20)
+
 
 ## Basic classes
 * A simple class for files, e.g. `pathname <- p("R/zzz.R")` and `pathnames <- p("R/000.R", "R/zzz.R")`.  More over, for instance, `pathnames <- dir("R/")` should effectively return `pathnames <- p(dir("R/"))`.
