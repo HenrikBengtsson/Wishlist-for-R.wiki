@@ -146,4 +146,5 @@ IsMirror: TRUE
   - I think the hooks should almost exclusively be at the `R CMD INSTALL` step.  That is where the package library is "made" (in the sense of `make`). Essentially, these hooks would be extensions to the fact that you can already provide a configure script, by letting you specify, e.g. the R-based engine to build docs or auto-generate C or R code. /GB
 
 ## Miscellaneous
-* Use 'KiB', 'MiB', 'GiB', 'TiB', ... for byte sizes, cf. [Issue #6](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/6)
+* Use 'KiB', 'MiB', 'GiB', 'TiB', ... for byte sizes
+  - DISCUSSION: [Issue #6](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/6)
