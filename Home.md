@@ -94,6 +94,7 @@ Comment: The [`R.utils::dimNA()`](https://github.com/HenrikBengtsson/R.utils/blo
 ### Calling R
 
 * _Support URLs_ in addition to local files when calling `R -f` or `Rscript`, e.g. `Rscript http://callr.org/install#MASS`.
+  - DISCUSSION: [Issue #16](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/24)
 
 * _Package scripts_ via `Rscript R.rsp::rfile`, which calls script `rfile.R` in `system.file("exec", package="R.rsp")` iff it exists.  Similarly for `R CMD`, e.g. `R CMD R.rsp::rfile`.  Also, if package is not explicitly specified, the `exec` directory of all packages should be scanned (only for `R CMD`), e.g. `R CMD rfile`.  See also R-devel thread [`R CMD <custom>`?](https://stat.ethz.ch/pipermail/r-devel/2011-November/062704.html)
 
