@@ -123,7 +123,8 @@ Comment: The [`R.utils::dimNA()`](https://github.com/HenrikBengtsson/R.utils/blo
 
 ## Packages, libraries and repositories
 
-* Enforce that all namespaces can be unloaded / all package be detached. /HB
+* Enforce that all namespaces can be unloaded / all package be detached cleanly (including unregistering any DLLs). /HB
+  - DISCUSSION: [Issue #29](https://github.com/HenrikBengtsson/Wishlist-for-R/issues/29)
 
 * The _system-library directory should be read only_ after installing R and/or not accept installation of non-base packages.  If installation additional packages there, an end-user is forced to have those package on their library path.  Better is to install any additional site-wide packages in a site-wide library, cf. `.Library.site` and `R_LIBS_SITE`.  This way the user can choose to include the site-wide library/libraries or not.
 
