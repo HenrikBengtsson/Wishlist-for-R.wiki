@@ -1,3 +1,8 @@
+# We've moved to the [Issues page](https://github.com/HenrikBengtsson/Wishlist-for-R/issues)
+
+-------------------------------------------------------------------------
+(some of the entries below still needs to be moved to Issues /HB 2018-03-20)
+
 # Wishlist for R
 
 People commented:
